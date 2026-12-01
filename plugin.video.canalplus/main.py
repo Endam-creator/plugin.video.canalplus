@@ -98,6 +98,8 @@ def base_item(manifest):
         li.setProperty("inputstream.adaptive.chooser_resolution_max", "1080p")
     elif mode == "3":
         li.setProperty("inputstream.adaptive.stream_selection_type", "ask-quality")
+    elif mode == "4":
+        li.setProperty("inputstream.adaptive.chooser_resolution_max", "480p")
     return li
 
 

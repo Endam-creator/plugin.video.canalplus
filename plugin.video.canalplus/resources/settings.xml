@@ -1,48 +1,49 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
 <settings version="1">
   <section id="plugin.video.canalplus">
-    <category id="account" label="Compte">
-      <group id="0" label="Connexion">
-        <setting id="import_file" type="action" label="Importer mon fichier canalplus.json (clé USB, réseau…)">
+    <category id="account" label="30000">
+      <group id="0" label="30001">
+        <setting id="import_file" type="action" label="30002">
           <level>0</level>
           <data>RunPlugin(plugin://plugin.video.canalplus/?action=import)</data>
           <control type="button" format="action"/>
         </setting>
-        <setting id="logout" type="action" label="Se déconnecter (effacer mon compte de ce Kodi)">
+        <setting id="logout" type="action" label="30003">
           <level>0</level>
           <data>RunPlugin(plugin://plugin.video.canalplus/?action=logout)</data>
           <control type="button" format="action"/>
         </setting>
       </group>
-      <group id="1" label="Saisie manuelle (cookies canalplus.com)">
-        <setting id="pass_id" type="string" label="passId">
+      <group id="1" label="30004">
+        <setting id="pass_id" type="string" label="30005">
           <level>0</level>
           <default/>
-          <control type="edit" format="string"><heading>Cookie passId</heading></control>
+          <control type="edit" format="string"><heading>30014</heading></control>
           <constraints><allowempty>true</allowempty></constraints>
         </setting>
-        <setting id="device_id" type="string" label="deviceId">
+        <setting id="device_id" type="string" label="30006">
           <level>0</level>
           <default/>
-          <control type="edit" format="string"><heading>Cookie deviceId</heading></control>
+          <control type="edit" format="string"><heading>30015</heading></control>
           <constraints><allowempty>true</allowempty></constraints>
         </setting>
       </group>
     </category>
-    <category id="video" label="Vidéo">
+    <category id="video" label="30007">
       <group id="2">
-        <setting id="video_quality" type="integer" label="Qualité vidéo">
+        <setting id="video_quality" type="integer" label="30008">
           <level>0</level>
           <default>0</default>
           <constraints>
             <options>
-              <option label="Automatique (selon le débit) – recommandé">0</option>
-              <option label="Limiter à 720p (plus fluide)">1</option>
-              <option label="Forcer 1080p (peut saccader sur Raspberry Pi)">2</option>
-              <option label="Demander à chaque lecture">3</option>
+              <option label="30009">0</option>
+              <option label="30010">1</option>
+              <option label="30011">2</option>
+              <option label="30012">3</option>
+              <option label="30013">4</option>
             </options>
           </constraints>
-          <control type="list" format="string"><heading>Qualité vidéo</heading></control>
+          <control type="list" format="string"><heading>30008</heading></control>
         </setting>
       </group>
     </category>

@@ -1,0 +1,69 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fr_FR\n"
+
+msgctxt "#30000"
+msgid "Compte"
+msgstr "Compte"
+
+msgctxt "#30001"
+msgid "Connexion"
+msgstr "Connexion"
+
+msgctxt "#30002"
+msgid "Importer mon fichier canalplus.json (clé USB, réseau…)"
+msgstr "Importer mon fichier canalplus.json (clé USB, réseau…)"
+
+msgctxt "#30003"
+msgid "Se déconnecter (effacer mon compte de ce Kodi)"
+msgstr "Se déconnecter (effacer mon compte de ce Kodi)"
+
+msgctxt "#30004"
+msgid "Saisie manuelle (cookies canalplus.com)"
+msgstr "Saisie manuelle (cookies canalplus.com)"
+
+msgctxt "#30005"
+msgid "passId"
+msgstr "passId"
+
+msgctxt "#30006"
+msgid "deviceId"
+msgstr "deviceId"
+
+msgctxt "#30007"
+msgid "Vidéo"
+msgstr "Vidéo"
+
+msgctxt "#30008"
+msgid "Qualité vidéo"
+msgstr "Qualité vidéo"
+
+msgctxt "#30009"
+msgid "Automatique (selon le débit) – recommandé"
+msgstr "Automatique (selon le débit) – recommandé"
+
+msgctxt "#30010"
+msgid "Limiter à 720p (plus fluide)"
+msgstr "Limiter à 720p (plus fluide)"
+
+msgctxt "#30011"
+msgid "Forcer 1080p (peut saccader sur Raspberry Pi)"
+msgstr "Forcer 1080p (peut saccader sur Raspberry Pi)"
+
+msgctxt "#30012"
+msgid "Demander à chaque lecture"
+msgstr "Demander à chaque lecture"
+
+msgctxt "#30013"
+msgid "Limiter à 480p (si l'image se fige)"
+msgstr "Limiter à 480p (si l'image se fige)"
+
+msgctxt "#30014"
+msgid "Cookie passId"
+msgstr "Cookie passId"
+
+msgctxt "#30015"
+msgid "Cookie deviceId"
+msgstr "Cookie deviceId"
+

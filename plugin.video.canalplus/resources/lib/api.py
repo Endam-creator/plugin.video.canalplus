@@ -7,6 +7,7 @@ Flux relevé sur canalplus.com (nov. 2026) :
   4. ltv GetLicence        : challenge Widevine enveloppé en JSON
 """
 import json
+import re
 import os
 import time
 import uuid
@@ -131,7 +132,7 @@ class CanalApi:
 
     # --- Replay (VOD) ---------------------------------------------------
     HAPI = "https://secure-gen-hapi.canal-plus.com"
-    VOD_DRM_PREF = ["DRM_MKPC_WIDEVINE_DASH", "DRM_WIDEVINE"]
+    VOD_DRM_PREF = ["DRM_MKPC_WIDEVINE_DASH"]
     VOD_QUALITY_PREF = ["HD", "UHD", "SD"]  # Widevine L3 sur Pi : HD en priorité
 
     def _cached_pass_token(self):
@@ -172,6 +173,8 @@ class CanalApi:
             r = self._vod("GET", f"{self.HAPI}/conso/playset/unit/{content_id}", headers=h)
         available = r.json().get("available") or []
         choice = None
+        # Format du site (MKPC) uniquement : le "Widevine standard" de Canal+ est du
+        # Smooth Streaming PlayReady qui fait planter le module Widevine du Pi.
         for drm in self.VOD_DRM_PREF:
             for q in self.VOD_QUALITY_PREF:
                 choice = next((a for a in available if a.get("drmType") == drm and a.get("quality") == q), None)
@@ -197,8 +200,19 @@ class CanalApi:
             manifest = video.get("distribURL")
         lic_path = media.get("@licence") or view.get("@licence")
         sep = "&" if "?" in lic_path else "?"
-        license_url = f"{self.HAPI}{lic_path}{sep}drmConfig=mkpl::true%7Cpersistent::false"
-        return {"manifest": manifest, "license_url": license_url,
+        mkpl = "true" if "MKPC" in choice.get("drmType", "") else "false"
+        license_url = f"{self.HAPI}{lic_path}{sep}drmConfig=mkpl::{mkpl}%7Cpersistent::false"
+        import xbmc
+        xbmc.log(f"[plugin.video.canalplus] replay {content_id} : {choice.get('drmType')} {choice.get('quality')} (mkpl={mkpl})", xbmc.LOGINFO)
+        # Le format "Widevine standard" renvoie du Smooth Streaming (.ism) et non du DASH
+        mime = "application/dash+xml"
+        if re.search(r"\.ism(/|$|\?)", manifest, re.I):
+            mime = "application/vnd.ms-sstr+xml"
+            if not re.search(r"\.ism/manifest", manifest, re.I):
+                base, _, query = manifest.partition("?")
+                manifest = base.rstrip("/") + "/Manifest" + (f"?{query}" if query else "")
+        xbmc.log(f"[plugin.video.canalplus] manifeste {mime} : {manifest.split('?')[0][-80:]}", xbmc.LOGINFO)
+        return {"manifest": manifest, "mime": mime, "license_url": license_url,
                 "license_headers": {**h, "Content-Type": "text/plain", "User-Agent": self.VOD_UA}}
 
     # --- API publique ---------------------------------------------------

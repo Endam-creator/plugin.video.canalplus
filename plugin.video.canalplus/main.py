@@ -82,24 +82,30 @@ def ensure_widevine():
         return True  # InputStream Helper absent : on suppose Widevine déjà installé
 
 
-def base_item(manifest):
+def base_item(manifest, mime="application/dash+xml"):
+    from resources.lib.mpd import licensed_cap, cap_height
     li = xbmcgui.ListItem(path=manifest)
-    li.setMimeType("application/dash+xml")
+    li.setMimeType(mime)
     li.setContentLookup(False)
     li.setProperty("inputstream", "inputstream.adaptive")
     li.setProperty("inputstream.adaptive.manifest_headers", f"User-Agent={quote(UA)}")
     li.setProperty("inputstream.adaptive.license_type", DRM)
-    # Qualité : 0 = automatique (selon le débit), 1 = 720p max, 2 = 1080p fixe, 3 = demander
+    # Qualité : 0 = automatique, 1 = 720p max, 2 = 1080p fixe, 3 = demander, 4 = 480p max
     mode = ADDON.getSetting("video_quality") or "0"
-    if mode == "1":
-        li.setProperty("inputstream.adaptive.chooser_resolution_max", "720p")
-    elif mode == "2":
+    user_cap = {"1": "720p", "2": "1080p", "4": "480p"}.get(mode)
+    if mode == "2":
         li.setProperty("inputstream.adaptive.stream_selection_type", "fixed-res")
-        li.setProperty("inputstream.adaptive.chooser_resolution_max", "1080p")
     elif mode == "3":
         li.setProperty("inputstream.adaptive.stream_selection_type", "ask-quality")
-    elif mode == "4":
-        li.setProperty("inputstream.adaptive.chooser_resolution_max", "480p")
+    # Plafond imposé par les clés réellement reçues (sinon l'image se fige, "kNoKey")
+    key_cap = licensed_cap(manifest) if "dash" in mime else None
+    caps = [c for c in (user_cap, key_cap) if c]
+    if caps:
+        cap = min(caps, key=cap_height)
+        li.setProperty("inputstream.adaptive.chooser_resolution_max", cap)
+        li.setProperty("inputstream.adaptive.chooser_resolution_secure_max", cap)
+        import xbmc
+        xbmc.log(f"[plugin.video.canalplus] plafond qualité {cap} (réglage={user_cap}, clés={key_cap})", xbmc.LOGINFO)
     return li
 
 
@@ -130,7 +136,7 @@ def play_vod(content_id):
     if not ensure_widevine():
         return xbmcplugin.setResolvedUrl(HANDLE, False, xbmcgui.ListItem())
     st = CanalApi(ADDON).vod_stream(content_id)
-    li = base_item(st["manifest"])
+    li = base_item(st["manifest"], st.get("mime", "application/dash+xml"))
     li.setProperty("inputstream.adaptive.manifest_headers", "User-Agent=Mozilla%2F5.0")
     headers = "&".join(f"{k}={quote(v, safe='')}" for k, v in st["license_headers"].items())
     # Le challenge part en base64 brut ; la licence revient dans licenseresponse…license[0].data

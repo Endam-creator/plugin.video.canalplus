@@ -100,6 +100,10 @@ def base_item(manifest, mime="application/dash+xml"):
     # Plafond imposé par les clés réellement reçues (sinon l'image se fige, "kNoKey")
     key_cap = licensed_cap(manifest) if "dash" in mime else None
     caps = [c for c in (user_cap, key_cap) if c]
+    if key_cap and mode == "0":
+        # Plafond déjà bas (~540p, flux léger) : on reste sur la meilleure qualité déchiffrable
+        # au lieu de laisser le débit estimé redescendre jusqu'à 234p et ne jamais remonter.
+        li.setProperty("inputstream.adaptive.stream_selection_type", "fixed-res")
     if caps:
         cap = min(caps, key=cap_height)
         li.setProperty("inputstream.adaptive.chooser_resolution_max", cap)
